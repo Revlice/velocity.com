@@ -21,7 +21,7 @@ const Categories = () => {
         <div className="w-full h-auto shadow-md bg-white">
             <div className="container mx-auto px-4 sm:px-8 md:px-16 lg:px-40 flex items-center justify-between h-auto py-4">
                 {/* Hamburger Icon */}
-                <div className="md:hidden hidden lg:block">
+                <div className="md:hidden hidden ">
                     <button
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                         className="text-3xl text-pink-700"
@@ -45,7 +45,7 @@ const Categories = () => {
 
                 {/* Mobile Menu */}
                 {isMenuOpen && (
-                    <div className="flex flex-col items-center  gap-4 mt-4 md:hidden">
+                    <div className="flex flex-col items-center gap-4 mt-4 md:hidden">
                         {categories.map((item, index) => (
                             <Link
                                 key={index}

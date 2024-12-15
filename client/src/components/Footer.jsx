@@ -76,7 +76,7 @@ const Footer = () => {
 
                 <div className="text-center text-gray-500 mt-8">
                     <p>&copy; 2024 velocity.com. Tüm Hakları Saklıdır.</p>
-                    <p>&copy;  by revlice</p>
+                    <p className="text-sm font-serif">coded by revlice</p>
                 </div>
             </div>
         </footer>

@@ -14,7 +14,7 @@ const Sidebar = () => {
     ];
 
     return (
-        <div className="w-60 h-screen bg-white shadow-md sticky top-0">
+        <div className="w-60 h-screen hidden sm:block bg-white shadow-md sticky top-0">
             <h2 className="text-lg font-bold text-pink-700 p-4 border-b">Kategoriler</h2>
             <ul className="flex flex-col gap-2 p-4">
                 {categories.map((item, index) => (
