@@ -5,7 +5,7 @@ const Products = ()=>{
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Ürünler</h1>
             <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
                 {/* Example Product Card */}
-                {[...Array(12)].map((_, index) => (
+                {[...Array(50)].map((_, index) => (
                     <div
                         key={index}
                         className="bg-white shadow-lg cursor-pointer rounded-lg overflow-hidden hover:shadow-xl transition-shadow"

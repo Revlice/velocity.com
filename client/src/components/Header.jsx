@@ -1,7 +1,7 @@
 import { FaUser, FaShoppingCart, FaHeart, FaSearch } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import logo from "../assets/pinkLogo.jpg";
 const Header = () => {
+
     return (
         <header className="w-full bg-pink-500 shadow-md">
             <div className="container mx-auto px-4 sm:px-8 md:px-16 lg:px-40 flex items-center justify-between h-16">
@@ -22,7 +22,7 @@ const Header = () => {
 
                 {/*Icons*/}
                 <div className="flex items-center gap-6 text-white">
-                    <Link className="hover:text-gray-200 transition-colors flex items-center" to="/profile">
+                    <Link className="hover:text-gray-200 transition-colors flex items-center" to="/login">
                         <FaUser className="text-2xl"/>
                         <span className="ml-2 font-medium text-xl hidden md:block">Hesabım</span>
                     </Link>
