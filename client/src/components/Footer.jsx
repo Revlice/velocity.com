@@ -29,12 +29,13 @@ const Footer = () => {
                     <div className="w-full sm:w-1/2 md:w-1/4 mb-6">
                         <h3 className="text-lg font-semibold text-white mb-4">Müşteri Hizmetleri</h3>
                         <ul className="space-y-2">
-                            <li><Link to="/iletisim" className="hover:text-pink-500">İletişim</Link></li>
-                            <li><Link to="/sss" className="hover:text-pink-500">Sıkça Sorulan Sorular</Link></li>
+                            <li><Link to="/contact" className="hover:text-pink-500">İletişim</Link></li>
+                            <li><Link to="/faq" className="hover:text-pink-500">Sıkça Sorulan Sorular</Link></li>
                             <li><Link to="/iade-politikasi" className="hover:text-pink-500">İade Politikası</Link></li>
                             <li><Link to="/kargo-takip" className="hover:text-pink-500">Kargo Takip</Link></li>
                         </ul>
                     </div>
+                    
 
                     {/* Sosyal Medya */}
                     <div className="w-full sm:w-1/2 md:w-1/4 mb-6">
