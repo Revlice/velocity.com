@@ -7,7 +7,7 @@ import Information from "../../components/Information.jsx";
 const Fashion = ()=>{
     return(
         <>
-            <Information></Information>
+            <Information/>
             <Header/>
             <Categories/>
             <Main/>

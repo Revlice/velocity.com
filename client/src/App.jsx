@@ -7,7 +7,6 @@ import Signup from "./form/Signup.jsx";
 import About from "./pages/About.jsx";
 import Faq from "./pages/Faq.jsx";
 import Contact from "./pages/Contact.jsx";
-
 function App(){
     return(
         <>

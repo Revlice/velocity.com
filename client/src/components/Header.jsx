@@ -1,6 +1,23 @@
 import { FaUser, FaShoppingCart, FaHeart, FaSearch } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { useState } from "react";
+import { logout } from "../features/loginReducer.js";  // logout action'ını import et
+
 const Header = () => {
+    const { isLoggedIn } = useSelector((state) => state.login); // isLoggedIn'ı Redux'dan al
+    const [dropdown, setDropdown] = useState(false);
+    const dispatch = useDispatch();
+
+
+    // Çıkış yapmak için logout fonksiyonu
+    const handleLogout = () => {
+        setTimeout(() => {
+            dispatch(logout());  // Redux'daki login durumunu sıfırla
+            setDropdown(false);   // Dropdown menüsünü kapat
+            window.location.reload(); // Sayfayı yeniden yükle
+        }, 1000);
+    };
 
     return (
         <header className="w-full bg-pink-500 shadow-md">
@@ -22,10 +39,40 @@ const Header = () => {
 
                 {/*Icons*/}
                 <div className="flex items-center gap-6 text-white">
-                    <Link className="hover:text-gray-200 transition-colors flex items-center" to="/login">
-                        <FaUser className="text-2xl"/>
-                        <span className="ml-2 font-medium text-xl hidden md:block">Hesabım</span>
-                    </Link>
+                    <div
+                        className="relative"
+                        onMouseEnter={() => setDropdown(true)}
+                        onMouseLeave={() => setDropdown(false)}
+                    >
+                        <Link
+                            className="hover:text-gray-200 transition-colors flex items-center cursor-pointer"
+                            to={isLoggedIn ? "#" : "/login"}
+                        >
+                            <FaUser className="text-2xl"/>
+                            <span className="ml-2 font-medium text-xl hidden md:block">
+                                {isLoggedIn ? 'Hesabım' : 'Giriş Yap'}
+                            </span>
+                        </Link>
+
+                        {/*Dropdown menüsü*/}
+                        {isLoggedIn && dropdown && (
+                            <div className="absolute right-0 mt-0.5 w-48 bg-white shadow-lg rounded-md text-black">
+                                <Link
+                                    to="/profile"
+                                    className="block px-4 py-2 text-sm hover:bg-gray-200"
+                                >
+                                    Profilim
+                                </Link>
+                                <button
+                                    onClick={handleLogout}
+                                    className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-200"
+                                >
+                                    Çıkış Yap
+                                </button>
+                            </div>
+                        )}
+                    </div>
+
                     <Link className="hover:text-gray-200 transition-colors flex items-center" to="/favorites">
                         <FaHeart className="text-2xl"/>
                         <span className="ml-2 font-medium text-xl hidden md:block">Favorilerim</span>

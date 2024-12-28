@@ -31,11 +31,11 @@ const Footer = () => {
                         <ul className="space-y-2">
                             <li><Link to="/contact" className="hover:text-pink-500">İletişim</Link></li>
                             <li><Link to="/faq" className="hover:text-pink-500">Sıkça Sorulan Sorular</Link></li>
+                            <li><Link to="/about" className="hover:text-pink-500">Hakkımızda</Link></li>
                             <li><Link to="/iade-politikasi" className="hover:text-pink-500">İade Politikası</Link></li>
                             <li><Link to="/kargo-takip" className="hover:text-pink-500">Kargo Takip</Link></li>
                         </ul>
                     </div>
-                    
 
                     {/* Sosyal Medya */}
                     <div className="w-full sm:w-1/2 md:w-1/4 mb-6">

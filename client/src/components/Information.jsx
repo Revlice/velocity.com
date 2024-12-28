@@ -18,7 +18,7 @@ const Information = () => {
                     <Link className="hover:text-pink-600/70 transition-colors text-pink-600" to="/contact">
                         İletişim
                     </Link>
-                    <Link to="/support" className="hover:text-pink-600/70 transition-colors text-pink-600">
+                    <Link to="/faq" className="hover:text-pink-600/70 transition-colors text-pink-600">
                         Yardım & Destek
                     </Link>
                 </div>

@@ -1,25 +1,27 @@
 const express = require('express');
-const cors = require('cors');
-const cookieParser = require('cookie-parser');
-const dotenv= require('dotenv').config();
-const db = require('./config/db');
+const cors = require("cors");
+const dotenv = require("dotenv").config();
+const db = require("./config/db");
+const userRoutes = require("./routes/userRoutes");
+//middlewares
 const app = express();
-
-//middlwares
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({extended:true}));
-app.use(cookieParser());
-//MongoDB Bağlantısı
+app.use(express.urlencoded({ extended: true }));
+
+
+//mongodb bağlantısı
 db();
 
-//routes
+//user Route'u
+app.use("/api",userRoutes);
+
+
 app.get("/",(req,res)=>{
-    res.json({message:"backend api çalışıyor"});
+    res.send("Backend api çalışıyor");
 });
 
-const PORT=process.env.PORT || 3000;
-
-app.listen(PORT, () => {
+PORT = process.env.PORT || 3000;
+app.listen(PORT,()=>{
     console.log(`Sunucu localhost:${PORT} portunda dinleniyor`);
 });
