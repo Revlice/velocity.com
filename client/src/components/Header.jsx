@@ -2,20 +2,19 @@ import { FaUser, FaShoppingCart, FaHeart, FaSearch } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { useState } from "react";
-import { logout } from "../features/loginReducer.js";  // logout action'ını import et
+import { logout } from "../features/loginReducer.js";
 
 const Header = () => {
-    const { isLoggedIn } = useSelector((state) => state.login); // isLoggedIn'ı Redux'dan al
+    const { isLoggedIn } = useSelector((state) => state.login);
     const [dropdown, setDropdown] = useState(false);
     const dispatch = useDispatch();
 
 
-    // Çıkış yapmak için logout fonksiyonu
     const handleLogout = () => {
         setTimeout(() => {
-            dispatch(logout());  // Redux'daki login durumunu sıfırla
-            setDropdown(false);   // Dropdown menüsünü kapat
-            window.location.reload(); // Sayfayı yeniden yükle
+            dispatch(logout());
+            setDropdown(false);
+            window.location.reload();
         }, 1000);
     };
 
@@ -49,8 +48,8 @@ const Header = () => {
                             to={isLoggedIn ? "#" : "/login"}
                         >
                             <FaUser className="text-2xl"/>
-                            <span className="ml-2 font-medium text-xl hidden md:block">
-                                {isLoggedIn ? 'Hesabım' : 'Giriş Yap'}
+                            <span className="ml-2 font-medium min-w-20  text-xl hidden md:block">
+                                {isLoggedIn ? 'Hesabım' : 'Giriş Yap '}
                             </span>
                         </Link>
 
