@@ -1,4 +1,5 @@
 import InformationHeader from "../components/Information/InformationHeader.jsx";
+import Footer from "../components/Footer.jsx";
 
 const Contact = () => {
     return (
@@ -91,6 +92,7 @@ const Contact = () => {
                     </div>
                 </section>
             </main>
+            <Footer/>
         </>
     );
 };

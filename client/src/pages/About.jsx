@@ -1,4 +1,5 @@
 import InformationHeader from "../components/Information/InformationHeader.jsx";
+import Footer from "../components/Footer.jsx";
 
 const About = () => {
     return (
@@ -55,6 +56,7 @@ const About = () => {
                     </div>
                 </section>
             </main>
+            <Footer/>
         </>
     );
 };

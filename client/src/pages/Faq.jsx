@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import InformationHeader from "../components/Information/InformationHeader.jsx";
 import Footer from "../components/Footer.jsx";
 
 const Faq = () => {
-    const [openIndex, setOpenIndex] = useState(null); // Hangi sorunun açık olduğunu takip eder
+    const [openIndex, setOpenIndex] = useState(null);
 
     const faqs = [
         {
@@ -21,13 +22,13 @@ const Faq = () => {
     ];
 
     const toggleAccordion = (index) => {
-        setOpenIndex(openIndex === index ? null : index); // Aynı karta tıklanırsa kapatır, değilse açar
+        setOpenIndex(openIndex === index ? null : index);
     };
 
     return (
         <>
             <InformationHeader />
-            <main className="px-4 py-8 bg-gray-100">
+            <main className="px-4 py-8 h-screen bg-gray-100">
                 <section className="max-w-4xl mx-auto">
                     <h1 className="text-3xl font-bold text-center text-gray-800 mb-6">
                         Sıkça Sorulan Sorular
@@ -60,11 +61,19 @@ const Faq = () => {
                                         />
                                     </svg>
                                 </button>
-                                {openIndex === index && (
-                                    <p className="mt-2 text-gray-600">
-                                        {faq.answer}
-                                    </p>
-                                )}
+                                <AnimatePresence>
+                                    {openIndex === index && (
+                                        <motion.div
+                                            initial={{ height: 0, opacity: 0 }}
+                                            animate={{ height: "auto", opacity: 1 }}
+                                            exit={{ height: 0, opacity: 0 }}
+                                            transition={{ duration: 0.3 }}
+                                            className="overflow-hidden"
+                                        >
+                                            <p className="mt-2 text-gray-600">{faq.answer}</p>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
                             </div>
                         ))}
                     </div>
